@@ -18,6 +18,9 @@ if (line.includes("\n")) {
 if (!/\S/.test(line)) {
   throw new Error("entry must not be only white space");
 }
+if (/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(line)) {
+  throw new Error("entry must not contain control characters");
+}
 
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outputDir, { recursive: true });
@@ -30,4 +33,4 @@ if (written !== line) {
   throw new Error("entry.txt does not match one-line.txt");
 }
 
-console.log(line);
+console.log(`${line} (${line.length} chars)`);
